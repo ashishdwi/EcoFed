@@ -10,26 +10,9 @@ EcoFed trains a federated model while choosing *which clients* and *which hours*
 
 Everything (training, privacy accounting, carbon accounting, tables and figures) is in one notebook: `EcoFed.ipynb`.
 
-## Quick start
-
-**Kaggle (recommended)**
-1. *Code → New Notebook → File → Import Notebook* → choose `EcoFed.ipynb`.
-2. *Settings → Accelerator → GPU T4*, *Internet → On*.
-3. *Run All*. At the end, download `ecofed_results.zip` from the Output panel.
-
-**Google Colab**: *Runtime → Change runtime type → T4 GPU*, then *Runtime → Run all*.
-
-**Local**
-```bash
-pip install -r requirements.txt
-jupyter notebook EcoFed.ipynb
-```
-
-`MODE = "QUICK"` (environment variable `ECOFED_MODE=QUICK`) checks that everything runs in a few minutes; the default `FULL` mode reproduces all results (a few hours on one T4 GPU). Runs are saved one by one in `ecofed_results/runs/`, so an interrupted session continues where it stopped.
-
 ## Carbon-intensity data
 
-Without data files the notebook uses a clearly flagged **synthetic** trace. For real results it needs hourly grid carbon intensity for four zones. We used [Electricity Maps](https://www.electricitymaps.com) data, whose licence does not allow redistribution, so **no carbon data are included in this repository**. See [`data/README.md`](data/README.md) for the expected format and how to prepare it.
+We used [Electricity Maps](https://www.electricitymaps.com) data, whose licence does not allow redistribution, so **no carbon data are included in this repository**. See [`data/README.md`](data/README.md) for the expected format and how to prepare it.
 
 ## Optional experiments
 
@@ -43,14 +26,6 @@ Set these environment variables before running (for example `os.environ["ECOFED_
 | `ECOFED_SEEDS10` | `0` | Seeds 5–9 for the main comparison |
 
 To reuse earlier results, attach a previous `ecofed_results` folder (containing `runs/*.json`) as an input; only missing runs are trained.
-
-## Output
-
-`ecofed_results.zip` contains `results/tables/*.tex`, `results/figures/*.pdf`, `results/macros.tex` (every number used in the paper) and the raw per-run records in `runs/`.
-
-## Citation
-
-If you use this code, please cite the EcoFed paper. Citation details will be added here.
 
 ## License
 
